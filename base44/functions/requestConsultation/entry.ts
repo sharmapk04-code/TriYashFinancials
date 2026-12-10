@@ -57,6 +57,7 @@ export default async function(req) {
 
     return Response.json({ ok: true, id: record.id, email_sent: emailSent });
   } catch (error) {
-    return Response.json({ error: error.message }, { status: 500 });
+    console.error('requestConsultation failed:', error);
+    return Response.json({ error: 'Unable to submit request' }, { status: 500 });
   }
 }
